@@ -7,9 +7,11 @@ from os import path
 
 
 def create_app():
+    # Create a flask object
     app = Flask(__name__)
+
     # Setup Configuration
-    app.config.from_pyfile("config.py") 
+    app.config.from_pyfile("config.py")
 
     # Register Blueprints
     app.register_blueprint(views, url_prefix="/")

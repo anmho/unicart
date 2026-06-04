@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, url_for, redirect, request, flash
+from flask import Blueprint, render_template, session, url_for, redirect, request, flash, jsonify
 from flask_login import login_user, logout_user
 import flask_login
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -24,7 +24,9 @@ def login():
         else:
             flash("User not found")
 
-    return render_template("login.html")
+    # return render_template("login.html")
+    # return jsonify({"s": session})
+    return {"s": session}
 
 
 @auth.route("/sign-up", methods=["POST", "GET"])

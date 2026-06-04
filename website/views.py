@@ -1,7 +1,5 @@
-from importlib.metadata import requires
 import json
 from flask import Blueprint, flash, render_template, request, jsonify, redirect, url_for, abort
-from sqlalchemy import desc
 from .models import Cart, db, Item
 from flask_login import current_user, login_required
 views = Blueprint("views", __name__)
@@ -57,7 +55,6 @@ def edit_cart(id):
         else:
             if not name:
                 flash("Please enter a name for your item")
-
     return render_template("edit_cart.html", id=id, cart=cart, title="Edit")
 
 
